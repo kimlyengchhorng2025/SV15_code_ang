@@ -1,0 +1,108 @@
+<div class="container">
+    <div class="row">
+     <div class="col-3 mt-3">
+        <div class="card">
+            <div class="card-body"> 
+            <!-- first name               -->
+        <div class="form-group">
+        <label for="name">First Name</label>
+        <input type="text" 
+        class="form-control" 
+        id="name"
+        [(ngModel)]="first_name"
+        >
+        </div>
+            <!-- last name -->
+        <div class="form-group">
+        <label for="name">Last Name</label>
+        <input type="text" 
+        class="form-control" 
+        id="name"
+        [(ngModel)]="last_name"
+        >
+        </div>
+            <!-- age -->
+        <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" 
+        class="form-control" 
+        id="age"
+        [(ngModel)]="age"        
+        > 
+        </div>
+          <!-- gender -->
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select 
+        class="form-control"
+        [(ngModel)]="gender"
+        >
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="none">None</option>
+        </select>
+      </div> 
+       @if (update_index == -1){
+      <button type="button" 
+      class="btn btn-primary float-right"
+      (click)="save()"
+      >Save</button>      
+      }
+
+       @if (update_index > -1){
+      <button type="button" 
+      class="btn btn-warning float-right"
+      (click)="update()"
+      >Update</button>      
+      }      
+
+        <button type="button" 
+    class="btn btn-danger"
+    (click)="save()"
+    >Clear</button>
+
+            </div>
+        </div>
+    </div>
+        <div class="col-9 mt-3">
+            <table class="table">
+              <thead class="thead-dark">
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">First Name</th>
+                  <th scope="col">Last Name</th>
+                  <th scope="col">Age</th>
+                  <th scope="col">Gender</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (student of student_list; track student.id) {
+                <tr>
+                  <th scope="row">
+                    {{student.id}}
+                  </th>
+                <td> {{student.first_name}} </td>
+                <td> {{student.last_name}} </td>
+                <td> {{student.age}} </td>
+                <td> {{student.gender}}  </td>
+                <td>
+                  <input type="button"
+                         value="Edit"
+                         class="btn btn-sm btn-warning mr-4"
+                         (click)="getEdit(student.id)"
+                  >
+                  <input type="button"
+                         value="Delete"
+                         class="btn btn-sm btn-danger"
+                         (click)="deleteStudent(student.id)"
+                  >
+                </td>
+                </tr>                  
+                }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
